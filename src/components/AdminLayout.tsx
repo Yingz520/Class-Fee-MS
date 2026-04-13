@@ -1,33 +1,35 @@
-import { Outlet, Link, useLocation } from "react-router-dom";
+import Taro from "@tarojs/taro";
+import { View, Text } from "@tarojs/components";
 import { LayoutDashboard, FileText, LogOut } from "lucide-react";
 import clsx from "clsx";
+import { PropsWithChildren } from "react";
 
-export default function AdminLayout() {
-  const location = useLocation();
+export default function AdminLayout({ children }: PropsWithChildren) {
+  const currentPath = Taro.getCurrentInstance().router?.path || "/pages/admin/AdminHome";
 
   const navItems = [
-    { name: "控制台", path: "/admin", icon: LayoutDashboard },
-    { name: "账目管理", path: "/admin/records", icon: FileText },
+    { name: "控制台", path: "/pages/admin/AdminHome", icon: LayoutDashboard },
+    { name: "账目管理", path: "/pages/admin/AdminRecords", icon: FileText },
   ];
 
   return (
-    <div className="min-h-screen bg-zinc-50 flex">
+    <View className="min-h-screen bg-zinc-50 flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden sm:flex flex-col w-64 bg-zinc-900 border-r border-zinc-800">
-        <div className="h-16 flex items-center px-6">
-          <span className="text-xl font-bold text-white">班费系统</span>
-          <span className="ml-2 text-xs text-zinc-300 bg-zinc-800 px-2 py-1 rounded">管理端</span>
-        </div>
-        <nav className="flex-1 px-4 py-4 space-y-2">
+      <View className="hidden sm:flex flex-col w-64 bg-zinc-900 border-r border-zinc-800">
+        <View className="h-16 flex items-center px-6">
+          <Text className="text-xl font-bold text-white">班费系统</Text>
+          <Text className="ml-2 text-xs text-zinc-300 bg-zinc-800 px-2 py-1 rounded">管理端</Text>
+        </View>
+        <View className="flex-1 px-4 py-4 space-y-2">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = location.pathname === item.path;
+            const isActive = currentPath === item.path;
             return (
-              <Link
+              <View
                 key={item.path}
-                to={item.path}
+                onClick={() => Taro.navigateTo({ url: item.path })}
                 className={clsx(
-                  "flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                  "flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer",
                   isActive
                     ? "bg-zinc-800 text-white"
                     : "text-zinc-400 hover:bg-zinc-800 hover:text-white"
@@ -35,43 +37,43 @@ export default function AdminLayout() {
               >
                 <Icon className="w-5 h-5 mr-3" />
                 {item.name}
-              </Link>
+              </View>
             );
           })}
-        </nav>
-        <div className="p-4 border-t border-zinc-800">
-          <Link
-            to="/"
-            className="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors"
+        </View>
+        <View className="p-4 border-t border-zinc-800">
+          <View
+            onClick={() => Taro.navigateTo({ url: "/pages/Home" })}
+            className="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
           >
             <LogOut className="w-5 h-5 mr-3" />
             退出系统
-          </Link>
-        </div>
-      </aside>
+          </View>
+        </View>
+      </View>
 
       {/* Mobile Topbar & Content */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="sm:hidden bg-zinc-900 h-16 flex items-center justify-between px-4 sticky top-0 z-20">
-          <div className="flex items-center">
-            <span className="text-lg font-bold text-white">班费管理</span>
-          </div>
-          <Link to="/" className="text-zinc-400 hover:text-white">
+      <View className="flex-1 flex flex-col min-w-0">
+        <View className="sm:hidden bg-zinc-900 h-16 flex items-center justify-between px-4 sticky top-0 z-20">
+          <View className="flex items-center">
+            <Text className="text-lg font-bold text-white">班费管理</Text>
+          </View>
+          <View onClick={() => Taro.navigateTo({ url: "/pages/Home" })} className="text-zinc-400 hover:text-white cursor-pointer">
             <LogOut className="w-5 h-5" />
-          </Link>
-        </header>
+          </View>
+        </View>
 
         {/* Mobile navigation */}
-        <div className="sm:hidden bg-zinc-800 flex overflow-x-auto sticky top-16 z-10">
+        <View className="sm:hidden bg-zinc-800 flex overflow-x-auto sticky top-16 z-10">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = location.pathname === item.path;
+            const isActive = currentPath === item.path;
             return (
-              <Link
+              <View
                 key={item.path}
-                to={item.path}
+                onClick={() => Taro.navigateTo({ url: item.path })}
                 className={clsx(
-                  "flex-1 flex items-center justify-center px-4 py-3 text-sm font-medium whitespace-nowrap",
+                  "flex-1 flex items-center justify-center px-4 py-3 text-sm font-medium whitespace-nowrap cursor-pointer",
                   isActive
                     ? "text-white border-b-2 border-emerald-500"
                     : "text-zinc-400 hover:text-white"
@@ -79,17 +81,17 @@ export default function AdminLayout() {
               >
                 <Icon className="w-4 h-4 mr-2" />
                 {item.name}
-              </Link>
+              </View>
             );
           })}
-        </div>
+        </View>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
-          <div className="max-w-6xl mx-auto">
-            <Outlet />
-          </div>
-        </main>
-      </div>
-    </div>
+        <View className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+          <View className="max-w-6xl mx-auto">
+            {children}
+          </View>
+        </View>
+      </View>
+    </View>
   );
 }

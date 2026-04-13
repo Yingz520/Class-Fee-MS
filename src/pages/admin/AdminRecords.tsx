@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { View, Text, Button, Input } from '@tarojs/components';
 import { getRecords, addRecord, updateRecord, deleteRecord, Record as AppRecord } from '../../utils/storage';
 import { Plus, Edit2, Trash2, X, TrendingUp, TrendingDown } from 'lucide-react';
+import AdminLayout from '../../components/AdminLayout';
 
 export default function AdminRecords() {
   const [records, setRecords] = useState<AppRecord[]>([]);
@@ -50,8 +52,8 @@ export default function AdminRecords() {
     setEditingRecord(null);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (e: any) => {
+    e.preventDefault?.();
     
     const recordData = {
       type,
@@ -79,202 +81,207 @@ export default function AdminRecords() {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">账目管理</h1>
-          <p className="text-gray-500 mt-1">管理和查看所有收支记录</p>
-        </div>
-        <button
-          onClick={openAddModal}
-          className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
-        >
-          <Plus size={20} />
-          <span>添加记录</span>
-        </button>
-      </div>
+    <AdminLayout>
+      <View className="p-6 space-y-6">
+        <View className="flex items-center justify-between">
+          <View>
+            <View className="text-2xl font-bold text-gray-900">账目管理</View>
+            <View className="text-gray-500 mt-1">管理和查看所有收支记录</View>
+          </View>
+          <Button
+            onClick={openAddModal}
+            className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors m-0 text-sm leading-normal border-none after:border-none"
+          >
+            <Plus size={20} />
+            <Text>记一笔</Text>
+          </Button>
+        </View>
 
-      {/* 数据表格 */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-gray-50 border-b border-gray-100">
-                <th className="py-4 px-6 font-medium text-gray-500 text-sm">日期</th>
-                <th className="py-4 px-6 font-medium text-gray-500 text-sm">类型</th>
-                <th className="py-4 px-6 font-medium text-gray-500 text-sm">分类</th>
-                <th className="py-4 px-6 font-medium text-gray-500 text-sm">描述</th>
-                <th className="py-4 px-6 font-medium text-gray-500 text-sm text-right">金额</th>
-                <th className="py-4 px-6 font-medium text-gray-500 text-sm text-center">操作</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {records.length > 0 ? (
-                records.map((record) => (
+        {/* Records List */}
+        <View className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          <View className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="bg-gray-50 border-b border-gray-100">
+                <tr>
+                  <th className="px-6 py-4 text-sm font-medium text-gray-500">类型</th>
+                  <th className="px-6 py-4 text-sm font-medium text-gray-500">分类</th>
+                  <th className="px-6 py-4 text-sm font-medium text-gray-500">金额</th>
+                  <th className="px-6 py-4 text-sm font-medium text-gray-500">描述</th>
+                  <th className="px-6 py-4 text-sm font-medium text-gray-500">日期</th>
+                  <th className="px-6 py-4 text-sm font-medium text-gray-500 text-right">操作</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {records.map((record) => (
                   <tr key={record.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="py-4 px-6 text-sm text-gray-900">{record.date}</td>
-                    <td className="py-4 px-6">
-                      <span className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-medium ${
-                        record.type === 'INCOME' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                    <td className="px-6 py-4">
+                      <View className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
+                        record.type === 'INCOME' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                       }`}>
-                        {record.type === 'INCOME' ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
-                        <span>{record.type === 'INCOME' ? '收入' : '支出'}</span>
-                      </span>
+                        {record.type === 'INCOME' ? <TrendingUp size={14} className="mr-1" /> : <TrendingDown size={14} className="mr-1" />}
+                        {record.type === 'INCOME' ? '收入' : '支出'}
+                      </View>
                     </td>
-                    <td className="py-4 px-6 text-sm text-gray-600">{record.category}</td>
-                    <td className="py-4 px-6 text-sm text-gray-900">{record.description}</td>
-                    <td className={`py-4 px-6 text-sm font-bold text-right ${
-                      record.type === 'INCOME' ? 'text-green-600' : 'text-red-600'
-                    }`}>
-                      {record.type === 'INCOME' ? '+' : '-'}¥{Number(record.amount).toFixed(2)}
+                    <td className="px-6 py-4 text-sm text-gray-900">{record.category}</td>
+                    <td className="px-6 py-4">
+                      <Text className={`text-sm font-bold ${
+                        record.type === 'INCOME' ? 'text-green-600' : 'text-red-600'
+                      }`}>
+                        {record.type === 'INCOME' ? '+' : '-'}¥{Number(record.amount).toFixed(2)}
+                      </Text>
                     </td>
-                    <td className="py-4 px-6">
-                      <div className="flex items-center justify-center space-x-3">
-                        <button
-                          onClick={() => openEditModal(record)}
-                          className="text-blue-600 hover:text-blue-800 transition-colors p-1"
-                          title="编辑"
-                        >
-                          <Edit2 size={18} />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(record.id)}
-                          className="text-red-600 hover:text-red-800 transition-colors p-1"
-                          title="删除"
-                        >
-                          <Trash2 size={18} />
-                        </button>
-                      </div>
+                    <td className="px-6 py-4 text-sm text-gray-500">{record.description}</td>
+                    <td className="px-6 py-4 text-sm text-gray-500">{record.date}</td>
+                    <td className="px-6 py-4 text-right space-x-2">
+                      <Button
+                        onClick={() => openEditModal(record)}
+                        className="inline-flex bg-transparent border-none after:border-none p-1 m-0 leading-normal text-blue-600 hover:text-blue-800 rounded transition-colors"
+                      >
+                        <Edit2 size={18} />
+                      </Button>
+                      <Button
+                        onClick={() => handleDelete(record.id)}
+                        className="inline-flex bg-transparent border-none after:border-none p-1 m-0 leading-normal text-red-600 hover:text-red-800 rounded transition-colors"
+                      >
+                        <Trash2 size={18} />
+                      </Button>
                     </td>
                   </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan={6} className="py-12 text-center text-gray-500">
-                    暂无记录数据，请点击右上角添加。
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                ))}
+                {records.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-6 py-12 text-center text-gray-500">
+                      暂无记录数据
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </View>
+        </View>
 
-      {/* 弹窗 */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="flex items-center justify-between p-6 border-b border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900">
-                {editingRecord ? '编辑记录' : '添加记录'}
-              </h3>
-              <button
-                onClick={closeModal}
-                className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-full hover:bg-gray-100"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            
-            <form onSubmit={handleSubmit} className="p-6 space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">类型</label>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setType('EXPENSE')}
-                    className={`py-2 px-4 rounded-lg border text-sm font-medium flex items-center justify-center space-x-2 transition-colors ${
-                      type === 'EXPENSE' 
-                        ? 'border-red-600 bg-red-50 text-red-700' 
-                        : 'border-gray-200 text-gray-600 hover:bg-gray-50'
-                    }`}
-                  >
-                    <TrendingDown size={16} />
-                    <span>支出</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setType('INCOME')}
-                    className={`py-2 px-4 rounded-lg border text-sm font-medium flex items-center justify-center space-x-2 transition-colors ${
-                      type === 'INCOME' 
-                        ? 'border-green-600 bg-green-50 text-green-700' 
-                        : 'border-gray-200 text-gray-600 hover:bg-gray-50'
-                    }`}
-                  >
-                    <TrendingUp size={16} />
-                    <span>收入</span>
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">金额 (¥)</label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  required
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-shadow"
-                  placeholder="0.00"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">分类</label>
-                <input
-                  type="text"
-                  required
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-shadow"
-                  placeholder="如：餐饮、交通、工资..."
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">描述</label>
-                <input
-                  type="text"
-                  required
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-shadow"
-                  placeholder="记录详细信息..."
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">日期</label>
-                <input
-                  type="date"
-                  required
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-shadow"
-                />
-              </div>
-
-              <div className="pt-4 flex items-center space-x-3">
-                <button
-                  type="button"
+        {/* Add/Edit Modal */}
+        {isModalOpen && (
+          <View className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+            <View className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+              <View className="flex items-center justify-between p-6 border-b border-gray-100">
+                <View className="text-xl font-bold text-gray-900">
+                  {editingRecord ? '编辑记录' : '新增记录'}
+                </View>
+                <Button
                   onClick={closeModal}
-                  className="flex-1 py-2 px-4 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition-colors"
+                  className="bg-transparent border-none after:border-none p-0 m-0 leading-normal text-gray-400 hover:text-gray-600 transition-colors"
                 >
-                  取消
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2 px-4 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
-                >
-                  保存
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-    </div>
+                  <X size={24} />
+                </Button>
+              </View>
+              
+              <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                <View className="grid grid-cols-2 gap-4">
+                  <Button
+                    onClick={() => setType('EXPENSE')}
+                    className={`py-2 px-4 m-0 leading-normal border-none after:border-none rounded-lg font-medium transition-colors ${
+                      type === 'EXPENSE'
+                        ? 'bg-red-100 text-red-700 border-2 border-red-200'
+                        : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
+                    }`}
+                  >
+                    支出
+                  </Button>
+                  <Button
+                    onClick={() => setType('INCOME')}
+                    className={`py-2 px-4 m-0 leading-normal border-none after:border-none rounded-lg font-medium transition-colors ${
+                      type === 'INCOME'
+                        ? 'bg-green-100 text-green-700 border-2 border-green-200'
+                        : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
+                    }`}
+                  >
+                    收入
+                  </Button>
+                </View>
+
+                <View>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">金额</label>
+                  <View className="relative">
+                    <Text className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 z-10">¥</Text>
+                    <Input
+                      type="digit"
+                      value={amount}
+                      onInput={(e) => setAmount(e.detail.value)}
+                      className="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                      placeholder="0.00"
+                    />
+                  </View>
+                </View>
+
+                <View>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">分类</label>
+                  <select
+                    required
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                  >
+                    <option value="" disabled>选择分类</option>
+                    {type === 'EXPENSE' ? (
+                      <>
+                        <option value="活动">活动</option>
+                        <option value="聚餐">聚餐</option>
+                        <option value="班级用品">班级用品</option>
+                        <option value="复印打印">复印打印</option>
+                        <option value="其他">其他</option>
+                      </>
+                    ) : (
+                      <>
+                        <option value="收班费">收班费</option>
+                        <option value="赞助">赞助</option>
+                        <option value="其他">其他</option>
+                      </>
+                    )}
+                  </select>
+                </View>
+
+                <View>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">日期</label>
+                  <Input
+                    type="text"
+                    value={date}
+                    onInput={(e) => setDate(e.detail.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                    placeholder="YYYY-MM-DD"
+                  />
+                </View>
+
+                <View>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">描述备注</label>
+                  <Input
+                    type="text"
+                    value={description}
+                    onInput={(e) => setDescription(e.detail.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                    placeholder="请输入账目明细描述"
+                  />
+                </View>
+
+                <View className="pt-4 flex space-x-3">
+                  <Button
+                    onClick={closeModal}
+                    className="flex-1 py-2 px-4 m-0 leading-normal border-none after:border-none bg-gray-100 text-gray-700 rounded-lg font-medium hover:bg-gray-200 transition-colors"
+                  >
+                    取消
+                  </Button>
+                  <Button
+                    formType="submit"
+                    className="flex-1 py-2 px-4 m-0 leading-normal border-none after:border-none bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors shadow-sm"
+                  >
+                    保存
+                  </Button>
+                </View>
+              </form>
+            </View>
+          </View>
+        )}
+      </View>
+    </AdminLayout>
   );
 }
